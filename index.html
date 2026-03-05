@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanCity AI | Smart Waste Analyzer - Udgir</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- REPORT FORM -->
+  <div class="card glass-card" id="formCard">
+    <div class="card-header">
+      <div class="ai-icon">🤖</div>
+      <h2>CleanCity AI</h2>
+      <p>Upload photo → AI identifies → Auto-report <span class="emoji">🌱</span></p>
+    </div>
+
+    <form id="reportForm">
+      <div class="input-group">
+        <label><i class="fas fa-map-marker-alt"></i> Address</label>
+        <input type="text" id="address" placeholder="Enter exact location..." required />
+      </div>
+      
+      <div class="input-group">
+        <label><i class="fas fa-landmark"></i> Nearby Landmark</label>
+        <input type="text" id="landmark" placeholder="School, temple, shop..." required />
+      </div>
+      
+      <div class="input-group">
+        <label><i class="fas fa-camera"></i> Waste Photo</label>
+        <input type="file" id="image" accept="image/*" required />
+        <div id="imagePreview" class="image-preview hidden"></div>
+        <div id="aiPreview" class="ai-preview hidden">
+          <i class="fas fa-robot"></i> AI Analyzing...
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">
+        <span id="btnText">Analyze & Report</span>
+        <span class="btnLoader" id="btnLoader" style="display:none;">
+          <i class="fas fa-spinner fa-spin"></i>
+        </span>
+      </button>
+    </form>
+  </div>
+
+  <!-- AI ANALYSIS SCREEN -->
+  <div class="card glass-card ai-result hidden" id="aiCard">
+    <div class="ai-header">
+      <div class="ai-icon-big">✅</div>
+      <h2>AI Analysis Complete</h2>
+    </div>
+    
+    <div class="waste-preview">
+      <img id="wasteImage" src="" alt="Analyzed waste">
+    </div>
+    
+    <div class="waste-result">
+      <div class="waste-type-card">
+        <h3 id="wasteType">Wet Waste 🥬</h3>
+        <div class="confidence">
+          <span id="confidence">98%</span>
+          <i class="fas fa-chart-line"></i>
+        </div>
+      </div>
+      <div class="waste-advice" id="wasteAdvice">
+        <h4>🧹 Handling Instructions:</h4>
+        <ul>
+          <li>Food waste, vegetable peels</li>
+          <li>Garden waste, leaves</li>
+          <li>Keep moist, use green bins</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button onclick="submitComplaint()" class="primary-btn">
+        <i class="fas fa-paper-plane"></i> Send to Authorities
+      </button>
+      <button onclick="shareWhatsApp()" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> Share on WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- SUCCESS SCREEN -->
+  <div class="card glass-card success hidden" id="successCard">
+    <div class="checkmark-animation">
+      <div class="checkmark-circle"></div>
+      <div class="checkmark-stem"></div>
+      <div class="checkmark-kick"></div>
+    </div>
+    <h2>✅ Complaint Filed Successfully!</h2>
+    <p>Municipal authorities notified via email 📧</p>
+    <p><strong>Reference ID: <span id="refId">#CC-AI-2025-1247</span></strong></p>
+    <div class="share-buttons">
+      <button onclick="shareWhatsApp()" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> Share on WhatsApp
+      </button>
+      <button onclick="resetForm()" class="secondary-btn">
+        <i class="fas fa-plus"></i> Report Another
+      </button>
+    </div>
+  </div>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
